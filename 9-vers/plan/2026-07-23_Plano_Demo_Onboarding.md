@@ -1,17 +1,17 @@
 ---
 tipo: Plano
 titulo: "Demo: primeiro ciclo de uso do template de governança"
-status: ATIVO
+status: CONCLUÍDO
 criado: "2026-07-23 00:00"
-concluido: null
+concluido: "2026-07-23 14:48"
 agentes:
   orquestrador: "Claude Sonnet 5"
   executor: "Claude Sonnet 5"
   auditor: null
 autor_humano: "Anderson Henrique"
 tarefas:
-  - { desc: "Demonstrar o ciclo completo plano -> execução -> conclusão -> commit", status: pendente, data: null }
-relacionados: []
+  - { desc: "Demonstrar o ciclo completo plano -> execução -> conclusão -> commit", status: concluido, data: "2026-07-23 14:48" }
+relacionados: ["2026-07-23_1448_demo-onboarding-template_conversa-claude.md"]
 news: []
 ---
 

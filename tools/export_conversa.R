@@ -14,11 +14,19 @@ suppressPackageStartupMessages(library(jsonlite))
 
 get_claude_project_dir_name <- function() {
   wd <- getwd()
-  # Claude translates e.g. "C-slash-Users-slash-Mancano..." to "c--Users-Mancano..."
-  drive <- tolower(substr(wd, 1, 1))
-  rest <- substr(wd, 4, nchar(wd))
-  rest <- gsub("[/\\\\]", "-", rest)
-  paste0(drive, "--", rest)
+  if (grepl("^[A-Za-z]:[/\\\\]", wd)) {
+    # Windows: "C:<barra>Users<barra><usuário>..." -> "c--Users-<usuário>..."
+    drive <- tolower(substr(wd, 1, 1))
+    rest <- substr(wd, 4, nchar(wd))
+    rest <- gsub("[/\\\\]", "-", rest)
+    paste0(drive, "--", rest)
+  } else {
+    # macOS/Linux: "<barra>Users<barra><usuário><barra>Meu Projeto" ->
+    # "-Users-<usuário>-Meu-Projeto" (Claude Code substitui todo caractere não
+    # alfanumérico, incluindo "_" e espaço, por "-" ao nomear a pasta de
+    # sessões em ~/.claude/projects/).
+    gsub("[^A-Za-z0-9]", "-", wd)
+  }
 }
 
 PASTA_SESSOES <- file.path(

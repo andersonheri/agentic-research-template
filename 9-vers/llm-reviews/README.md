@@ -16,9 +16,9 @@ Onde `<fonte>` representa a IA ou plataforma utilizada (ex: `claude`, `antigravi
 
 ## Como Exportar Conversas
 
-Utilize a skill ou execute diretamente o script utilitário em Python:
+Utilize a skill ou execute diretamente o script utilitário em R:
 ```bash
-python tools/export_conversa.py <session_uuid> [slug]
+Rscript tools/export_conversa.R <session_uuid> [slug]
 ```
 O script lê o arquivo de log JSONL original da sessão e converte-o para Markdown estruturado (com timestamps e raciocínios internos em seções recolhíveis `<details>`). Após a exportação, registre a nova entrada na tabela de inventário abaixo.
 
@@ -30,3 +30,4 @@ O script lê o arquivo de log JSONL original da sessão e converte-o para Markdo
 |---|---|---|---|
 | `2026-07-14_1128_instalar-skills-superpowers_conversa-claude.md` | Sessão de Trabalho | Claude | Instalação do plugin superpowers, referência das skills globais em sync-skills/SKILL.md, encerramento do plano de skills compartilhadas |
 | `2026-07-13_2225_sincronizacao-governanca_conversa-antigravity.md` | Sessão de Trabalho | Antigravity | Sincronização de governança com tese principal |
+| `2026-07-23_1448_demo-onboarding-template_conversa-claude.md` | Sessão de Trabalho | Claude | Instalação do template `agentic-research-template`, correção do locale de `hooks/pre-commit` (macOS/Linux) e do path-resolution do `export_conversa.R`, e demo do ciclo plano → conclusão → export → commit |

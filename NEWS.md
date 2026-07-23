@@ -3,6 +3,23 @@
 > Entrada mais recente no topo.
 > **Convenção de timestamp**: Todas as datas em cabeçalhos (## YYYY-MM-DD HH:MM) e no campo Data/Hora dos metadados DEVEM incluir hora e minuto no fuso local. Nunca use datas isoladas.
 
+## 2026-07-23 14:48 — Instalação do template concluída; correções de portabilidade macOS/Linux em `hooks/pre-commit` e `export_conversa.R`
+
+Template instalado do zero neste repositório a partir de `andersonheri/agentic-research-template` (clone + `setup.sh`). Durante a validação inicial, dois scripts assumiam ambiente Windows e quebravam em macOS:
+
+1. **`hooks/pre-commit`**: fazia `unset LC_ALL LC_CTYPE LANG` (workaround documentado para Git Bash/Windows). Num shell macOS/Linux sem `LANG` exportado isso faz o R cair em locale `C`, que não sabe converter strings acentuadas (`CONCLUÍDO`, `Índice`) para wide-char — quebrando regex e comparações do `validate-governance.R` (`unable to translate '^## <c3><8d>ndice' to a wide string`). Corrigido: o `unset` agora só roda em Git Bash/Windows (`$OSTYPE` = msys/cygwin); em outras plataformas o hook exporta um locale UTF-8 explícito (`en_US.UTF-8`, com fallback para `C.UTF-8`) antes de chamar o R.
+2. **`tools/export_conversa.R`**: `get_claude_project_dir_name()` assumia caminho estilo Windows (com letra de unidade, ex. `C:` seguido de `Users`) para localizar a pasta de sessões do Claude Code em `~/.claude/projects/`. Em caminhos POSIX (raiz `Users` do macOS, com espaço no nome do projeto) isso gerava um nome de pasta errado e a exportação falhava com "Sessão não encontrada". Corrigido: a função agora detecta o formato do caminho e, em POSIX, substitui todo caractere não alfanumérico por `-` (a convenção real do Claude Code).
+
+Também corrigida a documentação de `9-vers/llm-reviews/README.md`, que referenciava um `tools/export_conversa.py` inexistente (o script real é `.R`).
+
+Este plano de demo (`9-vers/plan/2026-07-23_Plano_Demo_Onboarding.md`) documenta o primeiro ciclo completo do fluxo de governança (plano → execução → conclusão → export de conversa → commit validado pelo hook), incluindo a exportação real desta própria sessão para `9-vers/llm-reviews/2026-07-23_1448_demo-onboarding-template_conversa-claude.md`.
+
+**Metadados de Execução**:
+- **Data/Hora**: 2026-07-23 14:48 (Horário Local)
+- **Agente**: Claude Sonnet 5 / Claude Code
+- **Mensagem do Commit**: "docs: concluir plano de demo do ciclo de governança"
+- **Arquivos afetados**: `hooks/pre-commit`, `tools/export_conversa.R`, `9-vers/plan/2026-07-23_Plano_Demo_Onboarding.md`, `9-vers/plan/README.md`, `9-vers/llm-reviews/README.md`, `9-vers/llm-reviews/2026-07-23_1448_demo-onboarding-template_conversa-claude.md`, `NEWS.md`
+
 ## 2026-07-17 10:38 — `disable-model-invocation` revertida para `false` em grill-me/grill-with-docs/edit-article
 
 Decisão do autor (2026-07-17): as três skills portadas de Matt Pocock que vinham com `disable-model-invocation: true` (ação só-por-pedido-explícito, preservado fielmente do original desde a instalação em 2026-07-14) passam a `false` — o autor quer as três invocáveis pelo agente como as demais skills do template, em todos os consumidores. Atualizado em conjunto o `agents/openai.yaml` de cada uma (`allow_implicit_invocation: true`) para não divergir entre plataformas (Claude vs. Copilot/OpenAI). `CLAUDE.md` (§ Skills Compartilhadas) atualizado para refletir a mudança. Como de praxe, a edição do `CLAUDE.md` quebrou o hard link físico de `AGENTS.md`/`.github/copilot-instructions.md` — backups dos divergentes salvos em `9-vers/backups/` antes de recriar os links.
